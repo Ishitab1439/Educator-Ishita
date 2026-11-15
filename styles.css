@@ -681,3 +681,19 @@ section[id^="role-"] { scroll-margin-top: 80px; }
 .trust li small { display: block; margin-top: .15rem; font-weight: 500; font-size: .8rem; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .pill .dot { animation: none; } }
 @media (min-width: 821px) { .trust ul { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Scroll-triggered play for the design statement (JS adds .anim, then .in while on screen) ---------- */
+.view.anim .view-statement mark { background-repeat: no-repeat; background-position: left center; background-size: 0% 100%; transition: background-size .75s cubic-bezier(.65, 0, .35, 1) calc(var(--d, 0) * 1s + .25s); }
+.view.anim .view-statement mark:nth-of-type(2) { --d: .55; }
+.view.anim .view-statement mark:nth-of-type(3) { --d: 1.1; }
+.view.anim.in .view-statement mark { background-size: 100% 100%; }
+.view.anim .view-hand { clip-path: inset(-15% 100% -15% -2%); transition: clip-path 1.3s steps(30, end) 2s; }
+.view.anim.in .view-hand { clip-path: inset(-15% -2% -15% -2%); animation: hand-wiggle .7s ease-in-out 3.4s 1; }
+.view.anim .view-hand path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s ease-out 3.2s; }
+.view.anim.in .view-hand path { stroke-dashoffset: 0; }
+@keyframes hand-wiggle { 0%, 100% { transform: rotate(-1.2deg); } 30% { transform: rotate(-2.6deg) translateY(-2px); } 65% { transform: rotate(-.2deg); } }
+.view.anim .view-points li { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.view.anim.in .view-points li { opacity: 1; transform: none; }
+.view.anim.in .view-points li:nth-child(1) { transition-delay: 1.6s; }
+.view.anim.in .view-points li:nth-child(2) { transition-delay: 1.8s; }
+.view.anim.in .view-points li:nth-child(3) { transition-delay: 2s; }

@@ -881,3 +881,17 @@
     });
   });
 })();
+
+/* Home: play the design statement each time it scrolls into view */
+(function () {
+  var sec = document.querySelector('.view');
+  if (!sec || !('IntersectionObserver' in window)) return;
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+  sec.classList.add('anim');
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.intersectionRatio >= 0.4) sec.classList.add('in');
+      else if (en.intersectionRatio === 0) sec.classList.remove('in');
+    });
+  }, { threshold: [0, 0.4] }).observe(sec.querySelector('.view-statement'));
+})();
